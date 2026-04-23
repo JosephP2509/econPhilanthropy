@@ -1,88 +1,106 @@
-const menuToggle = document.querySelector('.menu-toggle');
-const nav = document.querySelector('.nav');
-const form = document.getElementById('campaignForm');
-const formMessage = document.getElementById('formMessage');
-const counters = document.querySelectorAll('.counter');
-const revealItems = document.querySelectorAll('.reveal');
+const menuButton = document.getElementById("menuButton");
+const siteNav = document.getElementById("siteNav");
+const campaignForm = document.getElementById("campaignForm");
+const formResponse = document.getElementById("formResponse");
+const animatedNumbers = document.querySelectorAll(".count-number");
+const fadeItems = document.querySelectorAll(".fade-up");
 
-if (menuToggle && nav) {
-  menuToggle.addEventListener('click', () => {
-    const isOpen = nav.classList.toggle('open');
-    menuToggle.setAttribute('aria-expanded', String(isOpen));
+if (menuButton && siteNav) {
+  menuButton.addEventListener("click", () => {
+    const isOpen = siteNav.classList.toggle("open");
+    menuButton.setAttribute("aria-expanded", String(isOpen));
   });
 
-  nav.querySelectorAll('a').forEach(link => {
-    link.addEventListener('click', () => {
-      nav.classList.remove('open');
-      menuToggle.setAttribute('aria-expanded', 'false');
+  const navLinks = siteNav.querySelectorAll("a");
+  navLinks.forEach((link) => {
+    link.addEventListener("click", () => {
+      siteNav.classList.remove("open");
+      menuButton.setAttribute("aria-expanded", "false");
     });
   });
 }
 
-const animateCounter = (counter) => {
-  const rawTarget = Number(counter.dataset.target);
-  const isDecimal = String(counter.dataset.target).includes('.');
-  const duration = 1500;
-  const start = performance.now();
+function animateNumber(element) {
+  const targetValue = Number(element.dataset.target);
+  const hasDecimal = String(element.dataset.target).includes(".");
+  const animationLength = 1500;
+  const startTime = performance.now();
 
-  const step = (timestamp) => {
-    const progress = Math.min((timestamp - start) / duration, 1);
-    const current = rawTarget * progress;
+  function updateNumber(currentTime) {
+    const elapsed = currentTime - startTime;
+    const progress = Math.min(elapsed / animationLength, 1);
+    const currentValue = targetValue * progress;
 
-    if (isDecimal) {
-      counter.textContent = current.toFixed(2).replace(/\.00$/, '');
+    if (hasDecimal) {
+      element.textContent = currentValue.toFixed(2).replace(/\.00$/, "");
     } else {
-      counter.textContent = Math.floor(current).toLocaleString();
+      element.textContent = Math.floor(currentValue).toLocaleString();
     }
 
     if (progress < 1) {
-      requestAnimationFrame(step);
+      requestAnimationFrame(updateNumber);
     } else {
-      counter.textContent = isDecimal
-        ? rawTarget.toFixed(2).replace(/\.00$/, '')
-        : rawTarget.toLocaleString();
+      if (hasDecimal) {
+        element.textContent = targetValue.toFixed(2).replace(/\.00$/, "");
+      } else {
+        element.textContent = targetValue.toLocaleString();
+      }
     }
-  };
+  }
 
-  requestAnimationFrame(step);
-};
+  requestAnimationFrame(updateNumber);
+}
 
-const revealObserver = new IntersectionObserver((entries, observer) => {
-  entries.forEach(entry => {
-    if (entry.isIntersecting) {
-      entry.target.classList.add('visible');
+const observer = new IntersectionObserver(
+  (entries, currentObserver) => {
+    entries.forEach((entry) => {
+      if (!entry.isIntersecting) return;
 
-      if (entry.target.querySelector('.counter')) {
-        entry.target.querySelectorAll('.counter').forEach(counter => {
-          if (!counter.dataset.started) {
-            counter.dataset.started = 'true';
-            animateCounter(counter);
+      entry.target.classList.add("show");
+
+      if (entry.target.classList.contains("count-number")) {
+        if (!entry.target.dataset.animated) {
+          entry.target.dataset.animated = "true";
+          animateNumber(entry.target);
+        }
+      }
+
+      const numbersInside = entry.target.querySelectorAll(".count-number");
+      if (numbersInside.length > 0) {
+        numbersInside.forEach((number) => {
+          if (!number.dataset.animated) {
+            number.dataset.animated = "true";
+            animateNumber(number);
           }
         });
       }
 
-      if (entry.target.classList.contains('counter') && !entry.target.dataset.started) {
-        entry.target.dataset.started = 'true';
-        animateCounter(entry.target);
-      }
+      currentObserver.unobserve(entry.target);
+    });
+  },
+  {
+    threshold: 0.2
+  }
+);
 
-      observer.unobserve(entry.target);
-    }
-  });
-}, { threshold: 0.2 });
+fadeItems.forEach((item) => {
+  observer.observe(item);
+});
 
-revealItems.forEach(item => revealObserver.observe(item));
-counters.forEach(counter => revealObserver.observe(counter));
+animatedNumbers.forEach((number) => {
+  observer.observe(number);
+});
 
-if (form && formMessage) {
-  form.addEventListener('submit', (event) => {
+if (campaignForm && formResponse) {
+  campaignForm.addEventListener("submit", (event) => {
     event.preventDefault();
 
-    const formData = new FormData(form);
-    const name = formData.get('name');
-    const interest = formData.get('interest');
+    const formData = new FormData(campaignForm);
+    const name = formData.get("name");
+    const interest = formData.get("interest");
 
-    formMessage.textContent = `Thanks, ${name}. You're in for ${interest}. Nice choice. Doing nothing was never a great campaign strategy anyway.`;
-    form.reset();
+    formResponse.textContent = `Thanks, ${name}. You're in for ${interest}. Nice choice. Doing nothing was never a great campaign strategy anyway.`;
+
+    campaignForm.reset();
   });
 }

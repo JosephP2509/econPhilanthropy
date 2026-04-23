@@ -5,26 +5,33 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>AARP Foundation Campaign | Connect. Empower. Transform.</title>
   <meta name="description" content="A premium campaign website concept for AARP Foundation focused on connection, empowerment, and transformation for older adults." />
+  <link rel="shortcut icon" href="favicon.png" type="image/x-icon">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="styles.css" />
 </head>
 <body>
-  <div class="site-shell">
-    <header class="topbar">
-      <a href="#home" class="brand" aria-label="AARP Foundation campaign home">
-        <span class="brand-mark"></span>
-        <span class="brand-text">AARP Foundation</span>
+  <div class="page-shell">
+    <header class="site-header">
+      <a href="#home" class="logo-link" aria-label="AARP Foundation campaign home">
+        <span class="logo-box"></span>
+        <span class="logo-text">AARP Foundation</span>
       </a>
 
-      <button class="menu-toggle" aria-expanded="false" aria-controls="navMenu">
+      <button
+        class="menu-button"
+        id="menuButton"
+        aria-expanded="false"
+        aria-controls="siteNav"
+        aria-label="Toggle navigation"
+      >
         <span></span>
         <span></span>
         <span></span>
       </button>
 
-      <nav id="navMenu" class="nav">
+      <nav class="site-nav" id="siteNav">
         <a href="#mission">Mission</a>
         <a href="#impact">Impact</a>
         <a href="#programs">Programs</a>
@@ -34,8 +41,8 @@
     </header>
 
     <main>
-      <section class="hero" id="home">
-        <div class="hero-copy reveal">
+      <section class="hero-section" id="home">
+        <div class="hero-copy fade-up">
           <p class="eyebrow">A future with dignity, not just survival</p>
           <h1>Helping older adults turn setbacks into comebacks.</h1>
           <p class="hero-text">
@@ -47,20 +54,20 @@
           </div>
         </div>
 
-        <div class="hero-panel reveal delay-1">
-          <div class="glass-card hero-stat-card">
+        <div class="hero-panel fade-up delay-1">
+          <div class="hero-main-card card">
             <p class="mini-label">2024 reach</p>
-            <h2><span class="counter" data-target="1.18">0</span>M</h2>
+            <h2><span class="count-number" data-target="1.18">0</span>M</h2>
             <p>older adults with low income reached through expanded support and digital access.</p>
           </div>
 
           <div class="hero-grid">
-            <article class="glass-card">
+            <article class="card mini-card">
               <p class="mini-label">Benefits secured</p>
               <h3>$350M</h3>
               <p>connected to essentials like food, health care, transportation, and relief programs.</p>
             </article>
-            <article class="glass-card">
+            <article class="card mini-card">
               <p class="mini-label">Refunds and credits</p>
               <h3>$625M</h3>
               <p>brought in through Tax-Aide support across thousands of communities.</p>
@@ -69,7 +76,7 @@
         </div>
       </section>
 
-      <section class="trust-strip reveal" aria-label="campaign values">
+      <section class="value-strip fade-up" aria-label="campaign values">
         <div>Financial resilience</div>
         <div>Job pathways</div>
         <div>Essential benefits</div>
@@ -77,8 +84,8 @@
         <div>Community dignity</div>
       </section>
 
-      <section class="section two-column" id="mission">
-        <div class="section-copy reveal">
+      <section class="content-section two-column-section" id="mission">
+        <div class="text-column fade-up">
           <p class="eyebrow">Mission</p>
           <h2>Connection that leads to action. Action that leads to stability.</h2>
           <p>
@@ -89,89 +96,89 @@
           </p>
         </div>
 
-        <div class="mission-stack reveal delay-1">
-          <article class="feature-card">
-            <span class="feature-number">01</span>
+        <div class="stack-column fade-up delay-1">
+          <article class="stack-card card">
+            <span class="stack-number">01</span>
             <h3>Connect</h3>
             <p>Guide people to local services, public benefits, and trusted support when they need it most.</p>
           </article>
-          <article class="feature-card">
-            <span class="feature-number">02</span>
+          <article class="stack-card card">
+            <span class="stack-number">02</span>
             <h3>Empower</h3>
             <p>Offer tools for work, tax help, caregiver guidance, and financial decision-making that build confidence.</p>
           </article>
-          <article class="feature-card">
-            <span class="feature-number">03</span>
+          <article class="stack-card card">
+            <span class="stack-number">03</span>
             <h3>Transform</h3>
             <p>Reduce barriers, improve systems, and create better outcomes that last beyond one moment of relief.</p>
           </article>
         </div>
       </section>
 
-      <section class="section impact-section" id="impact">
-        <div class="section-heading reveal">
+      <section class="content-section" id="impact">
+        <div class="section-heading fade-up">
           <p class="eyebrow">Impact snapshot</p>
           <h2>Real numbers. Real relief. Real momentum.</h2>
         </div>
 
         <div class="stats-grid">
-          <article class="impact-card reveal">
-            <h3><span class="counter" data-target="120000">0</span>+</h3>
+          <article class="stat-card card fade-up">
+            <h3><span class="count-number" data-target="120000">0</span>+</h3>
             <p>older adults connected to benefits and financial stabilization support.</p>
           </article>
-          <article class="impact-card reveal delay-1">
-            <h3><span class="counter" data-target="62646">0</span></h3>
+          <article class="stat-card card fade-up delay-1">
+            <h3><span class="count-number" data-target="62646">0</span></h3>
             <p>people served through employment-related programs and pathways back to work.</p>
           </article>
-          <article class="impact-card reveal delay-2">
-            <h3><span class="counter" data-target="29055">0</span></h3>
+          <article class="stat-card card fade-up delay-2">
+            <h3><span class="count-number" data-target="29055">0</span></h3>
             <p>volunteers helping communities through tax assistance and tutoring.</p>
           </article>
-          <article class="impact-card reveal delay-3">
+          <article class="stat-card card fade-up delay-3">
             <h3>3,600</h3>
             <p>communities reached by the nation’s largest free volunteer tax assistance program.</p>
           </article>
         </div>
       </section>
 
-      <section class="section programs-section" id="programs">
-        <div class="section-heading reveal">
+      <section class="content-section" id="programs">
+        <div class="section-heading fade-up">
           <p class="eyebrow">Signature programs</p>
           <h2>Support that meets people where life gets expensive.</h2>
         </div>
 
         <div class="program-grid">
-          <article class="program-card reveal">
-            <div class="program-icon">$</div>
+          <article class="program-card card fade-up">
+            <div class="icon-box">$</div>
             <h3>Tax-Aide</h3>
             <p>Free tax help from trained volunteers that returns money to households and reduces filing costs.</p>
           </article>
-          <article class="program-card reveal delay-1">
-            <div class="program-icon">+</div>
+          <article class="program-card card fade-up delay-1">
+            <div class="icon-box">+</div>
             <h3>Benefits Access</h3>
             <p>Helps older adults discover and apply for support tied to food, medical care, housing, and transportation.</p>
           </article>
-          <article class="program-card reveal delay-2">
-            <div class="program-icon">↗</div>
+          <article class="program-card card fade-up delay-2">
+            <div class="icon-box">↗</div>
             <h3>Back to Work 50+</h3>
             <p>Career coaching, workshops, and community support for older jobseekers ready for a strong return.</p>
           </article>
-          <article class="program-card reveal delay-3">
-            <div class="program-icon">⌂</div>
+          <article class="program-card card fade-up delay-3">
+            <div class="icon-box">⌂</div>
             <h3>Property Tax-Aide</h3>
             <p>Makes property tax relief easier to find and understand so people can keep more of what they have.</p>
           </article>
         </div>
       </section>
 
-      <section class="section stories-section" id="stories">
-        <div class="section-heading reveal">
+      <section class="content-section" id="stories">
+        <div class="section-heading fade-up">
           <p class="eyebrow">Why this matters</p>
           <h2>Every statistic was a person before it was a number.</h2>
         </div>
 
-        <div class="story-layout">
-          <article class="story-card featured reveal">
+        <div class="story-grid">
+          <article class="story-feature card fade-up">
             <p class="quote-mark">“</p>
             <blockquote>
               Support should feel human. This campaign frames AARP Foundation as a place where practical help and personal dignity can actually live in the same sentence.
@@ -180,15 +187,15 @@
           </article>
 
           <div class="story-side">
-            <article class="mini-story reveal delay-1">
+            <article class="story-small card fade-up delay-1">
               <h3>For donors</h3>
               <p>Your support does more than fund services. It helps clear roadblocks that keep older adults stuck.</p>
             </article>
-            <article class="mini-story reveal delay-2">
+            <article class="story-small card fade-up delay-2">
               <h3>For volunteers</h3>
               <p>Purpose and impact show up together, whether that means tutoring children or helping families file taxes.</p>
             </article>
-            <article class="mini-story reveal delay-3">
+            <article class="story-small card fade-up delay-3">
               <h3>For communities</h3>
               <p>When older adults can access essentials, entire neighborhoods get stronger, steadier, and more connected.</p>
             </article>
@@ -196,9 +203,9 @@
         </div>
       </section>
 
-      <section class="section cta-section" id="action">
-        <div class="cta-card reveal">
-          <div>
+      <section class="content-section" id="action">
+        <div class="action-panel card fade-up">
+          <div class="action-copy">
             <p class="eyebrow">Take action</p>
             <h2>Help build a future where everyone can age with dignity.</h2>
             <p>
@@ -206,34 +213,31 @@
             </p>
           </div>
 
-          <form class="cta-form" id="campaignForm">
-            <label>
-              Full name
-              <input type="text" name="name" placeholder="Your name" required />
-            </label>
-            <label>
-              Email address
-              <input type="email" name="email" placeholder="you@example.com" required />
-            </label>
-            <label>
-              I want to:
-              <select name="interest" required>
-                <option value="" disabled selected>Select an option</option>
-                <option value="donate">Donate</option>
-                <option value="volunteer">Volunteer</option>
-                <option value="share">Share resources</option>
-              </select>
-            </label>
-            <button type="submit" class="btn btn-primary btn-full">Join the Campaign</button>
-            <p class="form-message" id="formMessage" aria-live="polite"></p>
+          <form class="action-form" id="campaignForm">
+            <label for="name">Full name</label>
+            <input type="text" id="name" name="name" placeholder="Your name" required />
+
+            <label for="email">Email address</label>
+            <input type="email" id="email" name="email" placeholder="you@example.com" required />
+
+            <label for="interest">I want to:</label>
+            <select id="interest" name="interest" required>
+              <option value="" disabled selected>Select an option</option>
+              <option value="donate">Donate</option>
+              <option value="volunteer">Volunteer</option>
+              <option value="share">Share resources</option>
+            </select>
+
+            <button type="submit" class="btn btn-primary full-width-button">Join the Campaign</button>
+            <p class="form-response" id="formResponse" aria-live="polite"></p>
           </form>
         </div>
       </section>
     </main>
 
-    <footer class="footer">
-      <p>&copy; AARP Foundation</p>
-      <p class="footer-note">For a future without senior poverty.</p>
+    <footer class="site-footer">
+      <p>AARP Foundation</p>
+      <p class="footer-subtext">For a future without senior poverty.</p>
     </footer>
   </div>
 
